@@ -1,0 +1,298 @@
+/* In an HTML document, the root element is <html>.
+So :root is basically the same as writing html*/
+:root{
+    /*making variables these are not actual css properties*/
+    --text-color: #1a1c20;
+    --link-color: #4a76ee;
+    --background-color:#eeeff1;
+
+}
+/*this * is for all universal components of css*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/*for smooth scroll*/
+html {
+    scroll-behavior: smooth;
+}
+/*basic body stuff*/
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);/*here we are using th variable we made earlier*/
+    max-width: 1600px;
+    margin: 0 auto ;
+}
+/*fro anchor tags now*/
+a{
+    color: var(--link-color);
+    text-decoration: none;
+}
+/* Navbar*/
+nav{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+    height: 80px;
+    align-items: center;
+}
+nav .left a{
+    color: var(--text-color);
+    font-size: 22px;
+    font-weight: 600;
+}
+nav .right a{
+    color: var(--text-color);
+    margin: 0 10px;
+}
+/*gmail button ko style krne k liye */
+nav .right a:last-child{
+    /*last child isliye likha kyuki last elemnt style krna h */
+   color: var(--background-color);
+   background-color: var(--text-color);
+   padding: 5px 15px;
+   border-radius: 5px;
+}
+nav .right span{
+    margin-left: 5px;
+}
+/* Section 1:Hero*/
+.hero-section{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+    margin: 50px 0;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 100px;
+}
+.hero-section .text{
+    flex: 5;
+}
+.hero-section .headshots{
+    flex: 2;
+    display: flex;
+    justify-content: right;
+}
+.hero-section .text h2{
+    font-size: 45px;
+}
+.hero-section .text .links{
+    margin-top: 25px;
+}
+.hero-section .text .links a{
+    display: inline-block;
+    padding: 5px 10px;
+    border: 2px solid var(--link-color);
+    border-radius: 5px;
+    margin: 10px;
+    margin-bottom: 10px;
+    transition: .2s ;
+}
+.hero-section .text .links a:hover{
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
+}
+.hero-section .headshots img{
+       width: 350px;
+   aspect-ratio: 1/1;
+   object-fit: cover;
+   border-radius: 50%;
+
+}
+/*Section 2: skills section*/
+.skills-section{
+    padding: 0 50px;
+   margin-bottom: 100px;
+}
+.skills-section h2{
+    text-align:center;
+    font-size: 35px;
+}
+.skills-section .text{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.skills-section .cells{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* cursor: pointer; */
+}
+.skills-section .cells .cell{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    padding: 10px 20px;
+    margin: 10px;
+    border: 2px solid #d3d3d3;
+    border-radius: 5px;
+     gap: 10px;
+
+}
+.skills-section .cells img{
+    height: 30px;
+    width: 30px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+.skills-section .cells span{
+    font-size: 18px;
+}
+/*Section 3: testimony section*/
+.testimony-section {
+    padding: 0 50px;
+   margin-bottom: 100px;
+}
+.testimony-section h2{
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+.testimony-section .group{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+.testimony-section .person-details img{
+   width: 200px;
+   aspect-ratio: 1/1;
+   object-fit: cover;
+   border-radius: 50%;
+   margin-bottom: 10px;
+}
+.testimony-section .group .person-details{
+    text-align: center;
+    float: 2;
+}
+.testimony-section .group .text{
+    float: 8;
+}
+.testimony-section .person-details p{
+font-weight: 600;
+}
+.testimony-section .person-details p:last-child{
+    font-weight: normal;
+}
+
+/*section 4 : contact*/
+.contact-section{
+    padding: 0 50px;
+    margin-bottom: 100px;
+}
+.contact-section h2{
+    font-size: 35px;
+}
+.contact-section .group {
+    display: flex;
+    gap: 50px;
+}
+.contact-section .group .text{
+    flex:3;
+    margin-top: 20px;
+}
+.contact-section .group form{
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+}
+.contact-section .group form input,
+.contact-section .group form textarea{
+    font: 'poppins', sans-serif;
+    border: 2px solid var(--link-color);
+    background-color: transparent;
+    padding: 10px;
+    margin-bottom: 15px;
+    outline: none;
+    resize: none;
+}
+.contact-section .group form button{
+    font: 'poppins',sans-serif;
+    font-size: 16px;
+    background-color: var(--link-color);
+    color: var(--background-color);
+    /* padding: 5px 10px; */
+    border: none;
+    height: 50px;
+    cursor: pointer;
+    transform: .9s;
+} 
+.contact-section .group form button:hover{
+ filter: brightness(.9);
+}
+
+
+/*making hero section responsive */
+@media(max-width: 850px){
+    /*hero section*/
+    .hero-section .text h2{
+     font-size: 35px;
+    }
+}
+/*for image */
+@media(max-width: 740px){
+    /*for section1 hero section*/
+    .hero-section{
+        flex-direction: column-reverse;
+    }
+    .hero-section .headshots img{
+        width: 300px;
+    }
+    /*for section 3 testimony section*/
+    .testimony-section {
+        text-align: center;
+    }
+    .testimony-section .group{
+        flex-direction: column;
+    }
+    /*section 4 contact section*/
+    .contact-section .group{
+        flex-direction: column;
+    }
+}
+
+/*making specifically nav tab responsive*/
+@media (max-width: 600px){
+ /*navabr*/
+ nav{
+ padding: 0 20px;
+ }
+ nav .right a{
+    font-size: 22px;
+ }
+ nav .right a:last-child{
+    color: var(--text-color);
+    background-color: transparent;
+    padding: 0px;
+ }
+ nav .right a span{
+    display: none;
+ }
+ /*section 1: hero */
+  .hero-section{
+    padding: 0 20px;
+  }
+  .hero-section .text h2{
+    font-size: 30px;
+
+  }
+  /*responsiveness for section 2*/
+ .skills-section {
+    padding: 0 20px;
+ }
+ .skills-section .cells .cell span{
+    font-size: 16px;
+ }
+ /*section 3 testimony section */
+ .testimony-section{
+    padding: 0 20px;
+ }
+ /*section 4 contact section */
+ .contact-section{
+    padding: 0 20px;
+ }
+
+}
+
